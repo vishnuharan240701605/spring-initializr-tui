@@ -19,6 +19,8 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.*;
 import java.util.*;
 import java.util.concurrent.CompletableFuture;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipInputStream;
 import java.nio.file.attribute.PosixFilePermission;
@@ -30,6 +32,8 @@ import static dev.tamboui.toolkit.Toolkit.*;
  * Interactive terminal client for start.spring.io built with TamboUI.
  */
 public class SpringInitializrTui extends ToolkitApp {
+
+    private static final Logger LOGGER = Logger.getLogger(SpringInitializrTui.class.getName());
 
     enum Screen { SPLASH, MAIN, EXPLORE, GENERATE, HELP, THEME }
 
@@ -546,8 +550,8 @@ public class SpringInitializrTui extends ToolkitApp {
                 } finally {
                     try {
                         Files.deleteIfExists(zipPath);
-                    } catch (IOException ignored) {
-                        // Best-effort cleanup of the temporary ZIP file
+                    } catch (IOException e) {
+                        LOGGER.log(Level.WARNING, "Failed to delete temporary ZIP file: " + zipPath, e);
                     }
                 }
 

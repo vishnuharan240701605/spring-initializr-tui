@@ -37,7 +37,8 @@ class InitializrClientTest {
     }
 
     private InitializrClient clientWithMockServer(int statusCode, byte[] responseBytes) throws IOException {
-        server = HttpServer.create(new InetSocketAddress(InetAddress.getLoopbackAddress(), 0), 0);
+        InetAddress loopback = InetAddress.getLoopbackAddress();
+        server = HttpServer.create(new InetSocketAddress(loopback, 0), 0);
         server.createContext("/starter.zip", exchange -> {
             long contentLength = responseBytes.length > 0 ? responseBytes.length : -1;
             exchange.sendResponseHeaders(statusCode, contentLength);
@@ -50,7 +51,10 @@ class InitializrClientTest {
         server.start();
 
         httpClient = HttpClient.newHttpClient();
-        String baseUrl = "http://127.0.0.1:" + server.getAddress().getPort();
+        String host = loopback instanceof java.net.Inet6Address
+                ? "[" + loopback.getHostAddress() + "]"
+                : loopback.getHostAddress();
+        String baseUrl = "http://" + host + ":" + server.getAddress().getPort();
         return new InitializrClient(httpClient, baseUrl);
     }
 

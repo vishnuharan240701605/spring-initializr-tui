@@ -58,7 +58,7 @@ public class InitializrClient {
      */
     public InitializrMetadata.Metadata fetchMetadata() throws IOException, InterruptedException {
         var request = HttpRequest.newBuilder()
-                .uri(URI.create(BASE_URL))
+                .uri(URI.create(baseUrl))
                 .header("User-Agent", USER_AGENT)
                 .header("Accept", "application/json")
                 .GET()
@@ -92,7 +92,7 @@ public class InitializrClient {
     }
 
     private String fetchBuildFile(String endpoint, ProjectConfig config) throws IOException, InterruptedException {
-        var uri = URI.create(BASE_URL + endpoint + "?" + buildQueryString(config));
+        var uri = URI.create(baseUrl + endpoint + "?" + buildQueryString(config));
         var request = HttpRequest.newBuilder()
                 .uri(uri)
                 .GET()
@@ -109,7 +109,7 @@ public class InitializrClient {
      * Fetch the project ZIP into memory as a byte array.
      */
     public byte[] fetchProjectZip(ProjectConfig config) throws IOException, InterruptedException {
-        var uri = URI.create(BASE_URL + "/starter.zip?" + buildQueryString(config));
+        var uri = URI.create(baseUrl + "/starter.zip?" + buildQueryString(config));
         var request = HttpRequest.newBuilder()
                 .uri(uri)
                 .GET()
